@@ -2,10 +2,11 @@ syntax = "proto3";
 
 package user;
 
-option go_package = "github.com/jrmygp/transaction-management/proto/userpb";
+option go_package = "github.com/jrmygp/contracts/proto/userpb";
 
 service UserService {
   rpc GetUserByID (GetUserRequest) returns (GetUserResponse);
+  rpc EditUser (EditUserRequest) returns (EditUserResponse);
 }
 
 message GetUserRequest {
@@ -15,4 +16,16 @@ message GetUserRequest {
 message GetUserResponse {
   int32 id = 1;
   string username = 2;
+  int32 balance = 3;
+}
+
+message EditUserRequest {
+  int32 user_id = 1;
+  int32 incoming_balance = 2;
+}
+
+message EditUserResponse {
+  int32 id = 1;
+  string username = 2;
+  int32 balance = 3;
 }
